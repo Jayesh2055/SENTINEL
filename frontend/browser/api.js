@@ -14,7 +14,7 @@ let entered=false;
 export function enter(){ entered=true; }
 export function clearAccount(){ entered=false; }
 
-const model="Qwen2.5 · 0.5B";
+const model="SmolLM2 · 135M";
 async function state() {
   return {browser:true,repository,user:{id:"browser",name:"Browser workspace",email:"Saved on this device"},
     list:await list(),formats,model,models:[{name:model}],chatReady:true};

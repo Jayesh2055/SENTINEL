@@ -76,7 +76,7 @@ export default function Preferences({ info, busy, theme, toggleTheme, preference
       </div>
       {tab === "Models" && info.browser && <>
         <Row icon={Cpu} title={info.model} help="Chat runs in a worker on your device." />
-        <p className="pref-note">The first AI reply downloads about 530 MB of model and runtime files. Document search and source extracts work without that download.</p>
+        <p className="pref-note">The first AI reply downloads about 160 MB of model and runtime files. Document search and source extracts work without that download.</p>
         <p className="pref-note">Install the full app to use Ollama, larger models and vision.</p>
       </>}
       {tab === "Models" && !info.browser && <>

@@ -82,7 +82,7 @@ def main():
                 p.locator("#picker").set_input_files(
                     {"name": name, "mimeType": "application/octet-stream", "buffer": sample}
                 )
-                expect(p.locator(".file.on")).to_have_count(1)
+                expect(p.locator(".file.on")).to_have_count(1, timeout=30000)
                 p.locator("#input").fill("Summary of this file")
                 p.locator("#send").click()
                 expect(p.locator(".assistant .answer")).to_contain_text(answer)

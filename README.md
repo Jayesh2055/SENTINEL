@@ -4,7 +4,7 @@ A private, local assistant for general chat, cited file answers and photo analys
 
 ## Browser edition on Vercel
 
-The browser edition runs on a visitor’s device. It works while your laptop is off. Use **Try sample notes** to search a document without a model download. Chat uses [Qwen2.5 0.5B](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via Transformers.js. The first AI request asks permission to download about 530 MB. Speed depends on the device and available memory.
+The browser edition runs on a visitor’s device. It works while your laptop is off. Use **Try sample notes** to search a document without a model download. Chat uses [SmolLM2 135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) via Transformers.js. The first AI request asks permission to download about 160 MB. Speed depends on the device and available memory. This small model is best for short English prompts. Use the local edition for complex questions, long answers and stronger models.
 
 | Feature | Browser edition | Full local app |
 | --- | --- | --- |

@@ -19,7 +19,7 @@ export default function Welcome({ theme, toggleTheme, onSignedIn, notice }) {
             enter();
             onSignedIn();
           }}>Open workspace <ArrowRight /></button>
-          <p className="browser-info">File search works immediately. AI chat runs on your device after an optional download of about 530 MB. Chats and extracted text are saved in this browser.</p>
+          <p className="browser-info">File search works immediately. AI chat runs on your device after an optional download of about 160 MB. Chats and extracted text are saved in this browser.</p>
           <a href={repository} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} />Get the full app on GitHub</a>
           {notice && <p role="alert">{notice}</p>}
         </div>

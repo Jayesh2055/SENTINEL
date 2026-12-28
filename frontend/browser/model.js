@@ -4,17 +4,21 @@ import { env, pipeline, TextStreamer } from "./transformers.min.js";
 env.allowLocalModels = false;
 env.backends.onnx.wasm.wasmPaths = new URL("./",self.location.href).href;
 env.backends.onnx.wasm.numThreads = 1;
-const model = "onnx-community/Qwen2.5-0.5B-Instruct";
+const model = "HuggingFaceTB/SmolLM2-135M-Instruct";
 let generator;
 self.onmessage = async ({data:{messages,limit}}) => {
   try {
     if (!generator) {
+      let lastPercent = -1;
       generator = await pipeline("text-generation",model,{
         device:"wasm",dtype:"q8",
-        revision:"22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+        revision:"12fd25f77366fa6b3b4b768ec3050bf629380bac",
         progress_callback(event) {
-          if (event.status==="progress" && event.file.endsWith(".onnx") && event.total)
-            postMessage({status:"Loading AI on this device · "+Math.round(event.loaded/event.total*100)+"%"});
+          if (event.status !== "progress" || !event.file?.endsWith(".onnx")) return;
+          const percent = Math.min(100, Math.round(event.loaded / (event.total || 137147981) * 100));
+          if (percent === lastPercent) return;
+          lastPercent = percent;
+          postMessage({status:percent === 100 ? "Starting AI on this device…" : "Loading AI on this device · "+percent+"%"});
         }
       });
     }
