@@ -1,0 +1,30 @@
+{
+  "name": "sentinel-local",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local chat with private accounts, evidence retrieval and image analysis",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node sentinel.cjs",
+    "quickstart": "npm run build && node sentinel.cjs --quickstart",
+    "setup": "node sentinel.cjs --setup",
+    "check": "node sentinel.cjs --check",
+    "db:check": "node sentinel.cjs --db-check",
+    "db:migrate": "node sentinel.cjs --migrate",
+    "test:core": "node sentinel.cjs --test && node tests/intent.cjs",
+    "test": "npm run test:core && node sentinel.cjs -m unittest -v tests.test_database tests.test_integration",
+    "test:reader": "node sentinel.cjs -m tests.reader",
+    "build": "esbuild frontend/src/main.jsx --bundle --minify --jsx=automatic --loader:.txt=text --legal-comments=inline --outfile=frontend/ui.js",
+    "dev": "esbuild frontend/src/main.jsx --bundle --jsx=automatic --watch --loader:.txt=text --outfile=frontend/ui.js"
+  },
+  "dependencies": {
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

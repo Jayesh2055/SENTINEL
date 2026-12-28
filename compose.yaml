@@ -1,0 +1,23 @@
+# Used only for installations provisioned by npm run quickstart.
+name: ${SENTINEL_DOCKER_PROJECT:?Run npm run quickstart first}
+services:
+  db:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:${SENTINEL_MYSQL_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: sentinel
+      MYSQL_USER: sentinel_app
+      MYSQL_PASSWORD: ${SENTINEL_MYSQL_PASSWORD:?Missing application password}
+      MYSQL_ROOT_PASSWORD: ${SENTINEL_CONTAINER_ROOT:?Missing database administrator password}
+    volumes:
+      - data:/var/lib/mysql
+      - ./database/sentinel.sql:/docker-entrypoint-initdb.d/10-sentinel.sql:ro
+      - ./database/container-grants.sql:/docker-entrypoint-initdb.d/20-grants.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u sentinel_app -e 'SELECT 1 FROM sentinel.chat_owners LIMIT 0'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+volumes:
+  data:
