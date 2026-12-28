@@ -24,3 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:core
+      - if: runner.os == 'Linux'
+        run: npm ci --prefix frontend/browser --ignore-scripts
+      - if: runner.os == 'Linux'
+        run: npm run build:web

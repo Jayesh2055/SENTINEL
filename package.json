@@ -16,6 +16,7 @@
     "test:core": "node sentinel.cjs --test && node tests/intent.cjs",
     "test": "npm run test:core && node sentinel.cjs -m unittest -v tests.test_database tests.test_integration",
     "test:reader": "node sentinel.cjs -m tests.reader",
+    "build:web": "node frontend/browser/build.mjs",
     "build": "esbuild frontend/src/main.jsx --bundle --minify --jsx=automatic --loader:.txt=text --legal-comments=inline --outfile=frontend/ui.js",
     "dev": "esbuild frontend/src/main.jsx --bundle --jsx=automatic --watch --loader:.txt=text --outfile=frontend/ui.js"
   },

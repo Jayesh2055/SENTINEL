@@ -1,8 +1,40 @@
-# SENTINEL Local · React edition
+# SENTINEL
 
 A private, local assistant for general chat, cited file answers and photo analysis. React 19 renders the interface. LangChain retrieves passages from selected files, and LangGraph routes them through quotation and claim checks. The browser and Python FastAPI server run on your computer. Local MySQL stores chat history and retrieval data. Ollama runs the language, vision and embedding models.
 
-## Quick start
+## Browser edition on Vercel
+
+The browser edition runs on a visitor’s device. It works while your laptop is off. Use **Try sample notes** to search a document without a model download. Chat uses [Qwen2.5 0.5B](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via Transformers.js. The first AI request asks permission to download about 530 MB. Speed depends on the device and available memory.
+
+| Feature | Browser edition | Full local app |
+| --- | --- | --- |
+| Chat history | IndexedDB in the current browser profile | MySQL with separate accounts |
+| AI | Small on-device text model | Installed Ollama models |
+| Files | Text, Markdown, CSV, JSON, text PDFs and PPTX up to 16 MB each | Up to 64 MB each, including Office formats and photos |
+| Document answers | Keyword matches and source outlines. Choose **Explain with sources** for AI on selected excerpts. | Hybrid retrieval, citation checks and whole-deck explanations |
+| Images | Embedded text only | Docker reader, OCR and vision models |
+
+Chats and extracted text in the browser edition are visible to anyone using the same browser profile. Deleting browser site data clears them. The model download contacts Hugging Face. The site does not send prompts or document content to an inference service.
+
+### Deploy your own copy
+
+1. Sign in to [Vercel](https://vercel.com/new) with GitHub. Choose the [Hobby plan](https://vercel.com/docs/plans/hobby) for eligible personal projects.
+2. Import your copy of this repository. Keep the root directory at `./` and select **Other** if prompted for a framework.
+3. Use the settings in [vercel.json](vercel.json). Leave environment variables empty. Never upload your local `.env` or MySQL credentials.
+4. Select **Deploy**. Open your assigned URL, select **Open workspace**, then **Try sample notes** and send the suggested question. The result should include 350 euros.
+
+For a local preview of the Vercel build, use Node.js 24 and run these commands at the repository root.
+
+```sh
+npm ci --include=dev
+npm ci --prefix frontend/browser --ignore-scripts
+npm run build:web
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the browser preview](http://127.0.0.1:8080). The web build writes only static assets to `dist/`. Use `python -m tests.browser_web` after installing Playwright and Chromium to test the build.
+
+## Quick start for the full local app
 
 Install [Python 3.12](https://www.python.org/downloads/), [Ollama](https://ollama.com/download) and [Docker with Compose](https://docs.docker.com/get-started/get-docker/) using Linux containers. Start Docker and Ollama. Keep Ollama on the same machine. For local-only inference set `OLLAMA_NO_CLOUD=1` in the Ollama service environment. The compiled React interface is included.
 
@@ -70,6 +102,7 @@ Click **Settings → Models** or the model name at the top. Click **Refresh** af
 
 | Path | Contents |
 | --- | --- |
+| `frontend/browser/`, `vercel.json` | Browser-only storage, document search, model worker and web build settings |
 | `frontend/src/` | React components, browser API client and typing suggestions |
 | `frontend/index.html`, `frontend/style.css`, `frontend/ui.js` | Page, stylesheet and compiled browser bundle |
 | `frontend/examples/` | Sample document for **Try sample notes** |

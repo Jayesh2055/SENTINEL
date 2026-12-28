@@ -14,7 +14,7 @@ const effects = [
   ["ripple", "Harmonic Ripple"],
 ];
 
-function Artwork() {
+export function Artwork() {
   const [effect, setEffect] = useState(0);
   const [paused, setPaused] = useState(false);
   const [mode, label] = effects[effect];

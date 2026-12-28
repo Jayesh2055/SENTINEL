@@ -351,7 +351,7 @@ function App() {
         items={info.list}
         active={view.chat}
         busy={busy}
-        preview={info.preview}
+        preview={info.preview || info.browser}
         onHide={() => setSidebar("closed")}
         onOpen={openChat}
         onNew={newChat}
@@ -422,7 +422,7 @@ function App() {
             showDialog("remove");
           }}
         />
-        <footer>Sentinel can make mistakes. Check important details.</footer>
+        <footer>{info.browser && <><a href={info.repository} target="_blank" rel="noopener noreferrer">Get the full app</a> · </>}Sentinel can make mistakes. Check important details.</footer>
       </main>
       {notice && <div className="chat-notice" role="status">{notice}</div>}
       {modal && (

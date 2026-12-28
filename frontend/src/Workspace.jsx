@@ -398,7 +398,7 @@ export function Modal({
             ))}
           {name === "link" && active && (
             <>
-              <p>Copy this link to open the chat on this computer while signed in to your account.</p>
+              <p>{info.browser ? "This link opens the saved chat in this browser profile only." : "Copy this link to open the chat on this computer while signed in to your account."}</p>
               <input aria-label="Private chat link" readOnly value={chatLink(active.id)} onFocus={e => e.target.select()} />
             </>
           )}

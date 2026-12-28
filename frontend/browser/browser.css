@@ -1,0 +1,20 @@
+.browser-intro > small {
+  display:block;
+  font-size:.72rem;
+  font-weight:650;
+  letter-spacing:.14em;
+  color:var(--sub);
+  margin-bottom:1rem;
+}
+.browser-intro a, footer a { color:inherit; text-underline-offset:3px; }
+.browser-intro a {
+  display:inline-flex;
+  gap:.5rem;
+  align-items:center;
+  font-size:14px;
+}
+.auth-form.browser-intro .browser-info {
+  font-size:13px;
+  line-height:1.65;
+  margin:20px 0;
+}

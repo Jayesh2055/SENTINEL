@@ -1,0 +1,10 @@
+{
+  "name": "sentinel-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "5.4.624"
+  }
+}

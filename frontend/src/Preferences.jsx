@@ -74,7 +74,12 @@ export default function Preferences({ info, busy, theme, toggleTheme, preference
             <Icon />{name}
           </button>)}
       </div>
-      {tab === "Models" && <>
+      {tab === "Models" && info.browser && <>
+        <Row icon={Cpu} title={info.model} help="Chat runs in a worker on your device." />
+        <p className="pref-note">The first AI reply downloads about 530 MB of model and runtime files. Document search and source extracts work without that download.</p>
+        <p className="pref-note">Install the full app to use Ollama, larger models and vision.</p>
+      </>}
+      {tab === "Models" && !info.browser && <>
         <div className="pref-health">
           <div><span className={info.ollamaOnline ? "dot ready" : "dot"} />
           {info.ollamaOnline ? "Ollama connected" : "Ollama offline"}
@@ -116,7 +121,12 @@ export default function Preferences({ info, busy, theme, toggleTheme, preference
           <Toggle label="Larger text" checked={preferences.large} change={v => set("large", v)} />
         </Row>
       </>}
-      {tab === "System" && <>
+      {tab === "System" && info.browser && <>
+        <Row icon={Database} title="Browser storage" help="Chats and extracted text are saved in this browser. Delete a chat to remove its files." />
+        <Row icon={Files} title="Text extraction" help={"8 files per chat · 16 MB per file · 100 pages or slides. " + info.formats.join(", ")} />
+        <p className="pref-note">Image-only pages and diagrams need the full local reader.</p>
+      </>}
+      {tab === "System" && !info.browser && <>
         <Row icon={Database} title="MySQL" help="Signed in to your local workspace"><CircleCheck /></Row>
         <Row icon={Cpu} title="Document search" help={info.embedReady ? "Hybrid search · keywords and embeddings" : "Keyword search · embedding model unavailable"} />
         <Row icon={ScanEye} title="Visual analysis" help={vision?.name ? models.filter(m => m.vision).length + " compatible models installed" : "No local vision model detected"} />
@@ -125,7 +135,7 @@ export default function Preferences({ info, busy, theme, toggleTheme, preference
         {!!info.unavailableModels && <p className="pref-note">Ollama could not report capabilities for {info.unavailableModels} model(s). Refresh after updating Ollama.</p>}
       </>}
       <div className="pref-bottom">
-        {tab !== "System" && <button onClick={() => {
+        {tab !== "System" && !(info.browser && tab === "Models") && <button onClick={() => {
           if (tab === "Models") update({...preferences, chat:"", files:"", code:"", vision:""});
           else { update({...preferences, detail:"balanced", enter:true, large:false, particles:true}); if(theme === "dark") toggleTheme(); }
         }}><RotateCcw /> Reset {tab.toLowerCase()}</button>}

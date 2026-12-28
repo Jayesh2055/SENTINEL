@@ -256,7 +256,8 @@ export function Composer({
   }
   const deck = selected.length === 1 && isDeck(selected[0]);
   const hint = mode === "auto" && !info.preview ? taskHint(draft, selected) : "";
-  const action = mode === "auto" && !info.preview ? suggestion(draft, selected) : "";
+  const suggested = mode === "auto" && !info.preview ? suggestion(draft, selected) : "";
+  const action = info.browser && ["photo", "scan"].includes(suggested) ? "" : suggested;
   const available = selected.length ? [] : files.filter(f =>
     action === "photo" ? f.visual : action === "doc" && !f.visual
   );
@@ -353,7 +354,7 @@ export function Composer({
           <Icon
             id="add"
             disabled={busy}
-            label="Attach files and photos"
+            label={info.browser ? "Attach files" : "Attach files and photos"}
             onClick={() => choose("all")}
           >
             <Plus />
@@ -393,7 +394,7 @@ export function Composer({
                 {!info.preview && (
                   <option value="explain">Explain with sources</option>
                 )}
-                {!info.preview && (
+                {!info.browser && !info.preview && (
                   <option value="vision" disabled={!photo}>
                     Photo analysis
                   </option>
@@ -442,11 +443,11 @@ export function Composer({
           <FileText />
           Summarize a file
         </button>
-        {!info.preview && <button id="scan" disabled={busy} onClick={() => choose("scan")}
+        {!info.browser && !info.preview && <button id="scan" disabled={busy} onClick={() => choose("scan")}
           title="Use local vision on every slide. Slower than regular upload.">
           <ScanText />Scan diagrams
         </button>}
-        <button id="photo" disabled={busy} onClick={() => choose("photo")}>
+        {!info.browser && <button id="photo" disabled={busy} onClick={() => choose("photo")}>
           {info.preview ? (
             <>
               <ScanText />
@@ -458,7 +459,7 @@ export function Composer({
               Analyze a photo
             </>
           )}
-        </button>
+        </button>}
         <button
           id="write"
           disabled={busy}
